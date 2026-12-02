@@ -4,4 +4,7 @@
 
 # typed: false
 
+module Rake::DSL; end
+module Rake::FileUtilsExt; end
 module T::Private::Methods::MethodHooks; end
+module T::Private::Methods::SingletonMethodHooks; end

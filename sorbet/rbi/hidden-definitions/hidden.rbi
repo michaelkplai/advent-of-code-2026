@@ -7130,7 +7130,6 @@ class Bundler::Thor
   def help(command=T.unsafe(nil), subcommand=T.unsafe(nil)); end
 
   def tree(); end
-  Correctable = ::T.let(nil, ::T.untyped)
   HELP_MAPPINGS = ::T.let(nil, ::T.untyped)
   TEMPLATE_EXTNAME = ::T.let(nil, ::T.untyped)
   THOR_RESERVED_WORDS = ::T.let(nil, ::T.untyped)
@@ -7527,6 +7526,15 @@ end
 module Bundler::Thor::CoreExt
 end
 
+module Bundler::Thor::Correctable
+  def corrections(); end
+
+  def to_s(); end
+end
+
+module Bundler::Thor::Correctable
+end
+
 class Bundler::Thor::DynamicCommand
   def initialize(name, options=T.unsafe(nil)); end
 end
@@ -7822,6 +7830,7 @@ end
 Bundler::Thor::Task = Bundler::Thor::Command
 
 class Bundler::Thor::UndefinedCommandError
+  include ::Bundler::Thor::Correctable
   def all_commands(); end
 
   def command(); end
@@ -7848,6 +7857,7 @@ end
 Bundler::Thor::UndefinedTaskError = Bundler::Thor::UndefinedCommandError
 
 class Bundler::Thor::UnknownArgumentError
+  include ::Bundler::Thor::Correctable
   def initialize(switches, unknown); end
 
   def switches(); end
@@ -8151,6 +8161,11 @@ module Bundler
   def self.unbundled_system(*args); end
 
   def self.verbose_version(); end
+end
+
+module Day01
+  extend ::T::Private::Methods::MethodHooks
+  extend ::T::Private::Methods::SingletonMethodHooks
 end
 
 class Delegator
@@ -8768,6 +8783,23 @@ module Gem::BetterPermissionError
 end
 
 module Gem::BetterPermissionError
+end
+
+module Gem::BundlerSettings
+end
+
+module Gem::BundlerSettings
+  def self.[](name); end
+
+  def self.env(name); end
+
+  def self.from_config_files(name); end
+
+  def self.gemfile_path(); end
+end
+
+module Gem::BundlerVersionFinder
+  def self.prioritize!(specs); end
 end
 
 module Gem::CIDetector
@@ -12669,6 +12701,8 @@ class Integer
 end
 
 class JSON::Ext::Generator::State
+  def _generate_no_fallback(*arg); end
+
   def allow_nan=(allow_nan); end
 
   def as_json(); end
@@ -12677,17 +12711,19 @@ class JSON::Ext::Generator::State
 
   def ascii_only=(ascii_only); end
 
-  def escape_slash(); end
+  def rfc8785=(rfc8785); end
 
-  def escape_slash=(escape_slash); end
-
-  def escape_slash?(); end
+  def rfc8785?(); end
 
   def script_safe(); end
 
   def script_safe=(script_safe); end
 
   def script_safe?(); end
+
+  def sort_keys(); end
+
+  def sort_keys=(sort_keys); end
 
   def strict(); end
 
@@ -12697,9 +12733,17 @@ class JSON::Ext::Generator::State
 end
 
 class JSON::Ext::Generator::State
+  def self._generate_no_fallback(arg, arg1, arg2); end
+
+  def self.default_sort_keys_proc=(default_sort_keys_proc); end
+
   def self.from_state(arg); end
 
   def self.generate(arg, arg1, arg2); end
+
+  def self.rfc8785_number_formatter_proc=(rfc8785_number_formatter_proc); end
+
+  def self.rfc8785_sort_keys_proc=(rfc8785_sort_keys_proc); end
 end
 
 class JSON::Ext::Parser
@@ -12716,14 +12760,22 @@ class JSON::Ext::ParserConfig
   def parse(arg); end
 end
 
+module JSON::Ext
+  def self.coerce_key(key, as_json); end
+
+  def self.on_duplicate_key(hash, as_json); end
+
+  def self.shareable_lambda(block); end
+
+  def self.valid_encoding?(str); end
+end
+
 class JSON::Fragment
   def initialize(json); end
 
   def json(); end
 
   def json=(_); end
-
-  def to_json(state=T.unsafe(nil), *arg); end
 end
 
 class JSON::Fragment
@@ -12742,37 +12794,56 @@ class JSON::GeneratorError
   def invalid_object(); end
 end
 
+module JSON::GeneratorMethods
+  def to_json(state=T.unsafe(nil), *arg); end
+end
+
+module JSON::GeneratorMethods
+end
+
 JSON::Parser = JSON::Ext::Parser
 
 class JSON::ParserError
   def column(); end
 
+  def json_path(); end
+
   def line(); end
 end
 
-module JSON::ParserOptions
+class JSON::ResumableParser
+  def <<(arg); end
+
+  def clear(); end
+
+  def empty?(); end
+
+  def eos?(); end
+
+  def initialize(*arg); end
+
+  def parse(); end
+
+  def parsed_bytes(); end
+
+  def partial_value(); end
+
+  def partial_value?(); end
+
+  def rest(); end
+
+  def value(); end
+
+  def value?(); end
 end
 
-module JSON::ParserOptions
-  def self.prepare(opts); end
+class JSON::ResumableParser
 end
 
 JSON::State = JSON::Ext::Generator::State
 
 module JSON
-  def self._dump_default_options(); end
-
-  def self._load_default_options(); end
-
-  def self._unsafe_load_default_options(); end
-
-  def self.deprecation_warning(message, uplevel=T.unsafe(nil)); end
-
-  def self.unsafe_load(source, proc=T.unsafe(nil), options=T.unsafe(nil)); end
-
-  def self.unsafe_load_default_options(); end
-
-  def self.unsafe_load_default_options=(val); end
+  def self.unsafe_load(source, proc=T.unsafe(nil), **options); end
 end
 
 module Kernel
@@ -12868,11 +12939,13 @@ class NoMatchingPatternKeyError
 end
 
 class Object
+  include ::JSON::GeneratorMethods
   include ::PP::ObjectMixin
   ARGF = ::T.let(nil, ::T.untyped)
   ARGV = ::T.let(nil, ::T.untyped)
   CROSS_COMPILING = ::T.let(nil, ::T.untyped)
   ENV = ::T.let(nil, ::T.untyped)
+  INPUT = ::T.let(nil, ::T.untyped)
   RUBY_COPYRIGHT = ::T.let(nil, ::T.untyped)
   RUBY_DESCRIPTION = ::T.let(nil, ::T.untyped)
   RUBY_ENGINE = ::T.let(nil, ::T.untyped)
@@ -12886,10 +12959,6 @@ class Object
   STDIN = ::T.let(nil, ::T.untyped)
   STDOUT = ::T.let(nil, ::T.untyped)
   TOPLEVEL_BINDING = ::T.let(nil, ::T.untyped)
-end
-
-class Object
-  extend ::T::Private::Methods::MethodHooks
 end
 
 class ObjectSpace::WeakMap

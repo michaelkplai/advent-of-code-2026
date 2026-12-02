@@ -27,7 +27,7 @@ test_input = "57
 
 INPUT = T.let(File.read('./inputs/day01.txt'), String)
 
-class Day01
+module Day01
   extend T::Sig
 
   sig do
