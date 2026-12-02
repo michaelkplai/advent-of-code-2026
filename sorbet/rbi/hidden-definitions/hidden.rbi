@@ -7130,6 +7130,7 @@ class Bundler::Thor
   def help(command=T.unsafe(nil), subcommand=T.unsafe(nil)); end
 
   def tree(); end
+  Correctable = ::T.let(nil, ::T.untyped)
   HELP_MAPPINGS = ::T.let(nil, ::T.untyped)
   TEMPLATE_EXTNAME = ::T.let(nil, ::T.untyped)
   THOR_RESERVED_WORDS = ::T.let(nil, ::T.untyped)
@@ -7526,15 +7527,6 @@ end
 module Bundler::Thor::CoreExt
 end
 
-module Bundler::Thor::Correctable
-  def corrections(); end
-
-  def to_s(); end
-end
-
-module Bundler::Thor::Correctable
-end
-
 class Bundler::Thor::DynamicCommand
   def initialize(name, options=T.unsafe(nil)); end
 end
@@ -7830,7 +7822,6 @@ end
 Bundler::Thor::Task = Bundler::Thor::Command
 
 class Bundler::Thor::UndefinedCommandError
-  include ::Bundler::Thor::Correctable
   def all_commands(); end
 
   def command(); end
@@ -7857,7 +7848,6 @@ end
 Bundler::Thor::UndefinedTaskError = Bundler::Thor::UndefinedCommandError
 
 class Bundler::Thor::UnknownArgumentError
-  include ::Bundler::Thor::Correctable
   def initialize(switches, unknown); end
 
   def switches(); end
@@ -8778,23 +8768,6 @@ module Gem::BetterPermissionError
 end
 
 module Gem::BetterPermissionError
-end
-
-module Gem::BundlerSettings
-end
-
-module Gem::BundlerSettings
-  def self.[](name); end
-
-  def self.env(name); end
-
-  def self.from_config_files(name); end
-
-  def self.gemfile_path(); end
-end
-
-module Gem::BundlerVersionFinder
-  def self.prioritize!(specs); end
 end
 
 module Gem::CIDetector
@@ -12913,6 +12886,10 @@ class Object
   STDIN = ::T.let(nil, ::T.untyped)
   STDOUT = ::T.let(nil, ::T.untyped)
   TOPLEVEL_BINDING = ::T.let(nil, ::T.untyped)
+end
+
+class Object
+  extend ::T::Private::Methods::MethodHooks
 end
 
 class ObjectSpace::WeakMap

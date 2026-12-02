@@ -1,3 +1,72 @@
-# typed: true
+# frozen_string_literal: true
+# typed: strict
 
-print "hello world"
+require 'sorbet-runtime'
+
+test_input = "57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76"
+
+INPUT = T.let(File.read('./inputs/day01.txt'), String)
+
+class Day01
+  extend T::Sig
+
+  sig do
+    params(input: String)
+      .returns(Integer)
+  end
+  def self.part1(input)
+    counter = T.let({}, T::Hash[String, Integer])
+    ids = input.split("\n")
+    ids.each do |id|
+      counter[id] = (counter[id] || 0) + 1
+    end
+
+    counter.sort_by { |_, v| -v }
+           .to_a
+           .first(3)
+           .map { |k, _| k }
+           .reduce(1) { |product, id| product * id.to_i }
+  end
+
+  sig do
+    params(input: String)
+      .returns(Integer)
+  end
+  def self.part2(input)
+    counter = T.let({}, T::Hash[String, Integer])
+    ids = input.split("\n")
+    ids.each do |id|
+      counter[id] = (counter[id] || 0) + 1
+    end
+
+    counter.sort_by { |_, v| v }
+           .to_a
+           .first(3)
+           .map { |k, _| k }
+           .reduce(1) { |product, id| product * id.to_i }
+  end
+end
+
+puts Day01.part1(test_input)
+puts Day01.part1(INPUT)
+puts Day01.part2(INPUT)
