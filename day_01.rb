@@ -3,7 +3,10 @@
 
 require 'sorbet-runtime'
 
-test_input = "57
+module Day01
+  extend T::Sig
+
+  TEST_INPUT = "57
 57
 55
 57
@@ -25,10 +28,7 @@ test_input = "57
 43
 76"
 
-INPUT = T.let(File.read('./inputs/day01.txt'), String)
-
-module Day01
-  extend T::Sig
+  INPUT = T.let(File.read('./inputs/day01.txt'), String)
 
   sig do
     params(input: String)
@@ -65,8 +65,11 @@ module Day01
            .map { |k, _| k }
            .reduce(1) { |product, id| product * id.to_i }
   end
-end
 
-puts Day01.part1(test_input)
-puts Day01.part1(INPUT)
-puts Day01.part2(INPUT)
+  sig { void }
+  def self.solve
+    puts Day01.part1(TEST_INPUT)
+    puts Day01.part1(INPUT)
+    puts Day01.part2(INPUT)
+  end
+end

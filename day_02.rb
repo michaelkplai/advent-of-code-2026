@@ -3,29 +3,22 @@
 
 require 'sorbet-runtime'
 
-test_input = 'obbvb'
-test_input_2 = 'vrvbvg' # rubocop:disable Naming/VariableNumber
-
-INPUT = T.let(File.read('./inputs/day02.txt'), String)
-
-PATTERN = %w[r o y g b v].freeze
-COLOR_TO_INDEX = T.let(Hash[PATTERN.collect.with_index { |color, index| [color, index] }], T::Hash[String, Integer])
-
 module Day02
   extend T::Sig
+
+  TEST_INPUT = 'obbvb'
+  TEST_INPUT_2 = 'vrvbvg'
+
+  INPUT = T.let(File.read('./inputs/day02.txt'), String)
+
+  PATTERN = %w[r o y g b v].freeze
+  COLOR_TO_INDEX = T.let(Hash[PATTERN.collect.with_index { |color, index| [color, index] }], T::Hash[String, Integer])
 
   sig do
     params(input: String)
       .returns(Integer)
   end
   def self.part1(input)
-    # distance_map = T.let({}, T::Hash[[String, String], Integer])
-    # PATTERN.each_with_index do |start|
-    #   PATTERN.each_with_index do |end|
-    #     distance_map[[start, end]]
-    #   end
-    # end
-
     current_index = 0
     total = 0
 
@@ -71,9 +64,14 @@ module Day02
 
     total
   end
+
+  sig { void }
+  def self.solve
+    puts part1(Day02::TEST_INPUT)
+    puts part1(Day02::INPUT)
+    puts part2(Day02::TEST_INPUT_2)
+    puts part2(Day02::INPUT)
+  end
 end
 
-puts Day02.part1(test_input)
-puts Day02.part1(INPUT)
-puts Day02.part2(test_input_2)
-puts Day02.part2(INPUT)
+Day02.solve
